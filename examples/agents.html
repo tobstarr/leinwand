@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="leinwand-fit" content="1600">
+<title>Agents</title>
+<!-- Made-up data. Have your own agent or a cron job write a page like this and run `leinwand show` again: only the
+     lines that changed are touched on the screen. -->
+<style>
+  body { margin: 0; min-height: var(--leinwand-height, 100vh); padding: 56px 72px; display: flex; flex-direction: column;
+    background: #0a2a66; color: #fff; font: 500 34px/1.2 "DIN Alternate", Bahnschrift, "Roboto Condensed", "Arial Narrow", sans-serif }
+  header { display: flex; justify-content: space-between; align-items: baseline }
+  h1 { margin: 0; font-size: 84px; font-weight: 700 } .clock { font-size: 84px; font-variant-numeric: tabular-nums }
+  table { width: 100%; margin-top: 34px; border-collapse: collapse; flex: 1 }
+  th { text-align: left; font-size: 24px; font-weight: 500; color: #a9c0ee; padding: 0 0 12px }
+  td { border-top: 2px solid #3a5a9c; padding: 0 28px 0 0 } td:last-child { padding-right: 0 }
+  .t { width: 130px; font-variant-numeric: tabular-nums } .where { width: 310px; font-weight: 700; font-size: 42px }
+  .note { color: #c8d6f4; font-size: 27px } .state { width: 330px; text-align: right }
+  .ask { background: #fff; color: #0a2a66; padding: 8px 18px; font-weight: 700; white-space: nowrap }
+  .late { color: #ffd84a }
+</style>
+<header><h1>Agents</h1><div class="clock">14:32</div></header>
+<table>
+  <tr><th>Since<th>Where<th>Task<th class="state">State
+  <tr id="web"><td class="t">14:05<td class="where">web-shop<td>Move the checkout to the new API<div class="note">Running the tests, 212 of 340</div><td class="state">working
+  <tr id="docs"><td class="t">14:11<td class="where">handbook<td>Rewrite the onboarding chapter<div class="note">Keep the old page as an appendix, or drop it?</div><td class="state"><span class="ask">needs an answer</span>
+  <tr id="data"><td class="t">14:20<td class="where">data-import<td>Why did the import take so long?<div class="note">Reading the query plans</div><td class="state">working
+  <tr id="infra"><td class="t">14:26<td class="where">backups<td>Restore test of the newest snapshot<div class="note">Waiting for the copy, about 20 minutes</div><td class="state late">delayed
+  <tr id="app"><td class="t">14:31<td class="where">ios-app<td>Dark mode for the settings screen<div class="note">Ready for review</div><td class="state">arrived
+</table>
+</html>

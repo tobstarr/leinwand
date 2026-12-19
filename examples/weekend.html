@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="leinwand-fit" content="1600">
+<title>Weekend weather</title>
+<!-- Made-up data. -->
+<style>
+  body { margin: 0; min-height: var(--leinwand-height, 100vh); display: grid; grid-template-columns: 1fr 1fr;
+    font: 34px/1.3 "Avenir Next", "Segoe UI", Cantarell, system-ui, sans-serif }
+  section { padding: 64px 72px 56px; display: flex; flex-direction: column }
+  .sat { background: #f6c445; color: #3b2600 } .sun { background: #5f7d8c; color: #f3f8fa }
+  h2 { margin: 0; font-size: 48px; font-weight: 600 }
+  .deg { font-size: 290px; line-height: 1; font-weight: 700; letter-spacing: -.05em; margin: 24px 0 10px }
+  p { margin: 0; max-width: 17em } svg { margin-top: auto; width: 100%; overflow: visible }
+  svg text { font-size: 26px; fill: currentColor } path { fill: none; stroke: currentColor; stroke-width: 7; stroke-linecap: round }
+</style>
+<section class="sat">
+  <h2>Saturday</h2><div class="deg">24°</div><p>Sun all day, light wind from the west. Ride in the morning.</p>
+  <svg viewBox="0 0 640 170"><path d="M0 130C90 128 130 96 210 60S340 14 420 22 560 80 640 108"/>
+    <text x="0" y="168">8:00</text><text x="290" y="168">14:00</text><text x="575" y="168">20:00</text></svg>
+</section>
+<section class="sun">
+  <h2>Sunday</h2><div class="deg">15°</div><p>Rain from eleven, heavy around three. A day for the museum.</p>
+  <svg viewBox="0 0 640 170"><path d="M0 70C80 60 140 52 200 64S330 112 420 118 560 112 640 120"/>
+    <text x="0" y="168">8:00</text><text x="290" y="168">14:00</text><text x="575" y="168">20:00</text></svg>
+</section>
+</html>

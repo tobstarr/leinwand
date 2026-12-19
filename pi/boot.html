@@ -1,0 +1,17 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Leinwand</title>
+<!-- First page of the kiosk browser, a local file: waits until the server answers, then goes there. So the TV never
+     gets stuck on an error page when the Pi starts before the network or the server does. -->
+<body style="margin:0;height:100vh;display:grid;place-items:center;background:#111;color:#777;font:32px system-ui">
+<div>Waiting for @URL@ …</div>
+<script>
+  var url = '@URL@';
+  function probe() {
+    var img = new Image();
+    img.onload = function () { location.replace(url); };
+    img.onerror = function () { setTimeout(probe, 2000); };
+    img.src = url + '_leinwand/ping.gif?' + Date.now();
+  }
+  probe();
+</script>

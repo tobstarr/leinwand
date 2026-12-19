@@ -1,0 +1,22 @@
+[Unit]
+Description=Leinwand on the screen: full-screen browser (cog in cage) on tty1
+After=systemd-user-sessions.service network-online.target
+Wants=network-online.target
+Conflicts=getty@tty1.service
+
+[Service]
+User=@USER@
+PAMName=login
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+UtmpIdentifier=tty1
+StandardInput=tty-fail
+StandardOutput=journal
+StandardError=journal
+ExecStart=/usr/bin/cage -s -- /usr/bin/cog --platform=wl file:///usr/local/share/leinwand/boot.html
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

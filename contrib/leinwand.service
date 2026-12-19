@@ -1,0 +1,15 @@
+# Keeps the server running on Linux, as a service of your user:
+#   cp contrib/leinwand.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload && systemctl --user enable --now leinwand
+#   sudo loginctl enable-linger $USER      # start it at boot, not at login
+[Unit]
+Description=Leinwand
+
+[Service]
+# Only this machine. For displays in your network: --listen 0.0.0.0:8765 (there is no login).
+ExecStart=%h/.local/bin/leinwand serve --listen 127.0.0.1:8765
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=default.target

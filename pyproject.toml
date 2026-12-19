@@ -1,0 +1,30 @@
+[project]
+name = "leinwand"
+description = "Talk to your coding agent. See the answer on the wall."
+dynamic = ["version"]
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE", "leinwand/static/idiomorph.LICENSE"]
+authors = [{ name = "Tobias Schwab" }]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/tobstarr/leinwand"
+
+[project.scripts]
+leinwand = "leinwand.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "leinwand/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["leinwand"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py39"
